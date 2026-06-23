@@ -1,0 +1,14 @@
+{
+  "description": "Paraphrases of a prompt about gradient descent in neural networks",
+  "base_concept": "How gradient descent trains neural networks",
+  "prompts": [
+    "Explain how gradient descent works in neural networks.",
+    "How does gradient descent help neural networks learn from data?",
+    "Describe the gradient descent algorithm as used in training deep learning models.",
+    "What is the role of gradient descent in updating neural network weights?",
+    "Can you walk me through how gradient descent is applied when training a neural network?",
+    "In machine learning, how does gradient descent minimize the loss function during training?",
+    "Give a clear explanation of how gradient descent optimizes a neural network during training.",
+    "Why is gradient descent important for training artificial neural networks, and how does it work?"
+  ]
+}

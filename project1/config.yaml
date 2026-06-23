@@ -1,0 +1,28 @@
+model:
+  name: "Qwen/Qwen2.5-7B-Instruct"
+  dtype: "bfloat16"
+  # "eager" is required for output_attentions=True on MPS; avoids custom CUDA kernels
+  attn_implementation: "eager"
+
+generation:
+  max_new_tokens: 500
+  temperature: 0.8
+  top_p: 0.95
+  do_sample: true
+
+population:
+  # "prompts"           → treat each entry in the JSON as a separate prompt (paraphrase mode)
+  # "temperature_samples" → repeat prompts[0] num_temperature_samples times
+  mode: "prompts"
+  prompt_set_path: "prompts/example_prompt_set.json"
+  num_temperature_samples: 10   # only used when mode=temperature_samples
+
+capture:
+  top_k_logits: 50              # store top-k probabilities instead of full vocab
+  layer_stride: 4               # capture every Nth hidden-state layer (0, 4, 8, ...)
+  num_distance_bins: 20         # log-spaced bins for attention-distance histogram
+
+output:
+  raw_dir: "output/raw"
+  aggregated_dir: "output/aggregated"
+  plots_dir: "output/plots"
